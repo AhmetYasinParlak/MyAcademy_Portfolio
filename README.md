@@ -1,4 +1,4 @@
-# Portfolyo — Dinamik Portfolyo Sitesi ve Yönetim Paneli
+# Portfolio — Dinamik Portfolyo Sitesi ve Yönetim Paneli
 
 ASP.NET Core MVC ile geliştirilmiş, **içeriği bir yönetim paneli üzerinden yönetilebilen**, veritabanı destekli kişisel portfolyo uygulaması. Ziyaretçi tarafındaki bölümlerin çoğu (ana sayfa, hakkımda, eğitim, deneyim, yetenekler, projeler, iletişim) veritabanından beslenir; içerik değişikliği için kod değiştirmek gerekmez.
 
