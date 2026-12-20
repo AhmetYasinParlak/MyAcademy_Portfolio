@@ -1,14 +1,7 @@
 # Portfolyo — Dinamik Portfolyo Sitesi ve Yönetim Paneli
 
-![.NET](https://img.shields.io/badge/.NET-9-512BD4)
-![EF Core](https://img.shields.io/badge/EF%20Core-9-6A5ACD)
-![SQL Server](https://img.shields.io/badge/SQL%20Server-Express-CC2927)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3)
-![License](https://img.shields.io/badge/License-MIT-green)
-
 ASP.NET Core MVC ile geliştirilmiş, **içeriği bir yönetim paneli üzerinden yönetilebilen**, veritabanı destekli kişisel portfolyo uygulaması. Ziyaretçi tarafındaki bölümlerin çoğu (ana sayfa, hakkımda, eğitim, deneyim, yetenekler, projeler, iletişim) veritabanından beslenir; içerik değişikliği için kod değiştirmek gerekmez.
 
-> Bu proje M&Y Yazılım Eğitim Akademi eğitimi kapsamında, _12. Dönem Akşam Grubu 1. Proje — Portfolyo Case_ olarak geliştirilmiştir.
 
 ![Ana sayfa](docs/screenshots/anasayfa-hero.png)
 
@@ -20,7 +13,6 @@ ASP.NET Core MVC ile geliştirilmiş, **içeriği bir yönetim paneli üzerinden
 - [Özellikler](#özellikler)
 - [Kullanılan Teknolojiler](#kullanılan-teknolojiler)
 - [Mimari ve Klasör Yapısı](#mimari-ve-klasör-yapısı)
-- [Veri Modeli](#veri-modeli)
 - [Kurulum](#kurulum)
 - [Yönetim Paneli](#yönetim-paneli)
 - [CV Nasıl Çalışır?](#cv-nasıl-çalışır)
@@ -73,11 +65,11 @@ ASP.NET Core MVC ile geliştirilmiş, **içeriği bir yönetim paneli üzerinden
 - **Projeler:** Kategori rozetli kartlar, GitHub bağlantısı ve kapak görseli.
 - **İletişim:** İletişim bilgileri ve sosyal bağlantılar panelden gelir. Form mesajı doğrulayıp veritabanına kaydeder.
 - **CV indirme:** Menüdeki "CV İndir" butonu yüklenen PDF'i indirir. CV yüklenmemişse buton görünmez.
-- **Menü:** Kaydırdıkça bulunulan bölüm menüde vurgulanır (Bootstrap ScrollSpy). Ad ve marka harfi Ayarlar'dan gelir.
+
 
 ### Yönetim paneli
 
-- **Dashboard:** Proje / mesaj / deneyim / eğitim / yetenek sayıları, son 5 mesaj, son 3 proje, kategori bazlı proje özeti ve hızlı işlemler (`DashboardViewModel`).
+- **Dashboard:** Proje / mesaj / deneyim / eğitim / yetenek sayıları, son 5 mesaj, son 3 proje, kategori bazlı proje özeti ve hızlı işlemler.
 - **Ana Sayfa (Hero) ve Hakkımda:** Tek kayıtlı sayfalar. Kayıt yoksa ilk kayıtta oluşturulur. Hero'da profil görseli bilgisayardan yüklenir.
 - **Eğitim, Deneyim, Yetenek Grubu, Yetenek, Kategori, Proje, Sosyal Medya:** Tam CRUD. Eğitim, deneyim, yetenek, proje ve sosyal medya kayıtlarında aktif / pasif durumu renkli etiketle gösterilir.
 - **Mesajlar:** Arama, okundu / okunmadı filtresi, tarihe göre sıralama, okunmamış mesaj sayacı, Bootstrap Modal ile mesaj görüntüleme (açılınca okundu işaretlenir, içerik düzenlenemez), SweetAlert2 ile silme onayı.
@@ -91,8 +83,8 @@ ASP.NET Core MVC ile geliştirilmiş, **içeriği bir yönetim paneli üzerinden
 | Katman       | Teknoloji                                                                           |
 | ------------ | ----------------------------------------------------------------------------------- |
 | Çatı         | ASP.NET Core MVC, .NET 9                                                            |
-| Dil          | C# (nullable reference types açık)                                                  |
-| Veri erişimi | Entity Framework Core 9 (Code First, Migrations), LINQ (`Include`, `GroupBy`)       |
+| Dil          | C#                                                                                  |
+| Veri erişimi | Entity Framework Core 9 (Code First, Migrations), LINQ                              |
 | Veritabanı   | Microsoft SQL Server                                                                |
 | Arayüz       | Razor, ViewComponent, Bootstrap 5.3, Bootstrap Icons, JavaScript (ES6), SweetAlert2 |
 
@@ -116,46 +108,6 @@ MyAcademy_Portfolio/
 ├── Migrations/             # EF Core migration'ları
 └── wwwroot/                # Statik dosyalar, yüklenen görseller (img/) ve CV (cv/)
 ```
-
----
-
-## Veri Modeli
-
-```mermaid
-erDiagram
-    Category ||--o{ Project : icerir
-    SkillGroup ||--o{ Skill : icerir
-
-    Category {
-        int CategoryId PK
-        string CategoryName
-    }
-    Project {
-        int ProjectId PK
-        int CategoryId FK
-        string Title
-        string Description
-        string GithubUrl
-        string CoverImageUrl
-        bool IsActive
-    }
-    SkillGroup {
-        int SkillGroupId PK
-        string Title
-        string Description
-        string IconClass
-        string ColorClass
-        bool IsActive
-    }
-    Skill {
-        int SkillId PK
-        int SkillGroupId FK
-        string Name
-        bool IsActive
-    }
-```
-
-Bağımsız tablolar: `About`, `HeroSection`, `Setting` (tek kayıtlı), `Education`, `Experience`, `Message`, `SocialMedia`.
 
 ---
 
@@ -195,7 +147,7 @@ Bağımsız tablolar: `About`, `HeroSection`, `Setting` (tek kayıtlı), `Educat
 
 ### İlk veri girişi
 
-Veritabanı boş oluşturulur. Ana sayfa boş tablolarla da hatasız açılır. İçeriği yönetim panelinden girin:
+Veritabanı boş oluşturulur. İçeriği yönetim panelinden girin:
 
 1. **Ayarlar:** Site sahibi adı ve CV (PDF).
 2. **Ana Sayfa** ve **Hakkımda:** Kişisel bilgiler ve görsel.
