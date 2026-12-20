@@ -1,0 +1,78 @@
+﻿@model List<MyAcademy_Portfolio.Entities.SkillGroup>
+@{
+    ViewData["Title"] = "Yetenek Grupları";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="container">
+    <br />
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+
+    <a asp-area="Admin" asp-controller="SkillGroup" asp-action="CreateSkillGroup" class="btn btn-primary mb-3">
+        <i class="bi bi-plus-lg"></i> Yeni Grup
+    </a>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-secondary text-center">Henüz yetenek grubu eklenmemiş.</div>
+    }
+    else
+    {
+        <table class="table table-bordered align-middle">
+            <tr>
+                <th>#</th>
+                <th>İkon</th>
+                <th>Başlık</th>
+                <th>Açıklama</th>
+                <th>Yetenek Sayısı</th>
+                <th>Durum</th>
+                <th>Sil</th>
+                <th>Güncelle</th>
+            </tr>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.SkillGroupId</td>
+                    <td><i class="bi @item.IconClass fs-4"></i></td>
+                    <td>@item.Title</td>
+                    <td>@item.Description</td>
+                    <td>@item.Skills.Count</td>
+                    <td>
+                        @if (item.IsActive)
+                        {
+                            <span class="badge text-bg-success">Aktif</span>
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-danger">Pasif</span>
+                        }
+                    </td>
+                    <td>
+                        <form asp-area="Admin" asp-controller="SkillGroup" asp-action="DeleteSkillGroup" asp-route-id="@item.SkillGroupId"
+                              method="post" onsubmit="return confirm('Bu grubu silmek istediğinize emin misiniz?');">
+                            <button type="submit" class="btn btn-danger">Sil</button>
+                        </form>
+                    </td>
+                    <td>
+                        <a asp-area="Admin" asp-controller="SkillGroup" asp-action="UpdateSkillGroup" asp-route-id="@item.SkillGroupId"
+                           class="btn btn-success">Güncelle</a>
+                    </td>
+                </tr>
+            }
+        </table>
+    }
+</div>

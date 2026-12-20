@@ -1,0 +1,46 @@
+﻿@model MyAcademy_Portfolio.Entities.Setting
+@{
+    ViewData["Title"] = "Ayarlar";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="container">
+    <br />
+    <h4>Site Ayarları</h4>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+
+    <form asp-area="Admin" asp-controller="Setting" asp-action="Index" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="SettingId" />
+
+        <div class="mb-3">
+            <label asp-for="SiteOwnerName" class="form-label">Site Sahibi Adı</label>
+            <input asp-for="SiteOwnerName" class="form-control" />
+            <div class="form-text">Menüdeki ve alt bilgideki ad olarak görünür.</div>
+            <span asp-validation-for="SiteOwnerName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">CV (PDF)</label>
+            @if (!string.IsNullOrEmpty(Model.CvUrl))
+            {
+                <div class="mb-2">
+                    <a href="@Model.CvUrl" target="_blank" class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-file-earmark-pdf"></i> Mevcut CV'yi gör
+                    </a>
+                </div>
+            }
+            <input type="file" name="cv" class="form-control" accept=".pdf,application/pdf" />
+            <div class="form-text">Sadece PDF, en fazla 10 MB. Seçmezsen mevcut CV korunur.</div>
+            @Html.ValidationMessage("cv", new { @class = "text-danger" })
+        </div>
+
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+    </form>
+</div>

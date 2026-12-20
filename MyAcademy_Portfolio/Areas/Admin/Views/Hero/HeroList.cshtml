@@ -1,0 +1,58 @@
+﻿@model MyAcademy_Portfolio.Entities.HeroSection
+@{
+    ViewData["Title"] = "Hero Section";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="container">
+    <br />
+    <h4>Hero Section Bilgileri</h4>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+
+    <form asp-area="Admin" asp-controller="Hero" asp-action="HeroList" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="HeroSectionId" />
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="Title" class="form-label">Ad Soyad</label>
+                <input asp-for="Title" class="form-control" />
+                <div class="form-text">"Merhaba, Ben ..." cümlesinde görünür.</div>
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="SubTitle" class="form-label">Rozet Metni</label>
+                <input asp-for="SubTitle" class="form-control" />
+                <div class="form-text">Başlığın üstündeki küçük etikettir (örn. Bilgisayar Mühendisi).</div>
+                <span asp-validation-for="SubTitle" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Kısa Tanıtım</label>
+            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Profil Görseli</label>
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <div class="mb-2">
+                    <img src="@Model.ImageUrl" alt="Mevcut görsel" class="img-thumbnail" style="max-height:160px;" />
+                </div>
+            }
+            <input type="file" name="image" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+            <div class="form-text">JPG, PNG veya WebP, en fazla 5 MB. Seçmezsen mevcut görsel korunur.</div>
+            @Html.ValidationMessage("image", new { @class = "text-danger" })
+        </div>
+
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+    </form>
+</div>

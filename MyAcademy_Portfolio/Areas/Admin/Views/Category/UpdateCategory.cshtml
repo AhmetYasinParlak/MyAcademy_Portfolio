@@ -1,0 +1,35 @@
+﻿@model MyAcademy_Portfolio.Entities.Category
+@{
+    ViewData["Title"] = "Kategori Güncelle";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <form asp-area="Admin" asp-controller="Category" asp-action="UpdateCategory" method="post">
+                <input type="hidden" asp-for="CategoryId" />
+
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">Kategoriyi Güncelle</h5>
+                    <small class="text-secondary">Kategori adını düzenleyip kaydedin.</small>
+                </div>
+
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+                    <label asp-for="CategoryName" class="form-label fw-semibold">Kategori Adı <span class="text-danger">*</span></label>
+                    <input asp-for="CategoryName" class="form-control" />
+                    <span asp-validation-for="CategoryName" class="text-danger small"></span>
+                </div>
+
+                <div class="card-footer bg-white d-flex justify-content-end gap-2 py-3">
+                    <a asp-area="Admin" asp-controller="Category" asp-action="CategoryList" class="btn btn-light border">Vazgeç</a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check2-circle me-1"></i> Değişiklikleri Kaydet
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

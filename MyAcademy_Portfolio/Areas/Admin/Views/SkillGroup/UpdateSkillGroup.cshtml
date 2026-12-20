@@ -1,0 +1,62 @@
+﻿@model MyAcademy_Portfolio.Entities.SkillGroup
+@{
+    ViewData["Title"] = "Yetenek Grubu Güncelle";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="container">
+    <br />
+    <h4>Yetenek Grubu Güncelle</h4>
+
+    <form asp-area="Admin" asp-controller="SkillGroup" asp-action="UpdateSkillGroup" method="post">
+        <input type="hidden" asp-for="SkillGroupId" />
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">Başlık</label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Açıklama</label>
+            <input asp-for="Description" class="form-control" />
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="IconClass" class="form-label">İkon</label>
+            <select asp-for="IconClass" class="form-select">
+                <option value="bi-hdd-network">Backend / Sunucu (bi-hdd-network)</option>
+                <option value="bi-browser-chrome">Frontend / Tarayıcı (bi-browser-chrome)</option>
+                <option value="bi-database">Veritabanı (bi-database)</option>
+                <option value="bi-tools">Araçlar (bi-tools)</option>
+                <option value="bi-diagram-3">Mimari (bi-diagram-3)</option>
+                <option value="bi-code-slash">Kod (bi-code-slash)</option>
+                <option value="bi-phone">Mobil (bi-phone)</option>
+                <option value="bi-cloud">Bulut (bi-cloud)</option>
+                <option value="bi-shield-check">Güvenlik (bi-shield-check)</option>
+                <option value="bi-cpu">Donanım (bi-cpu)</option>
+            </select>
+            <span asp-validation-for="IconClass" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ColorClass" class="form-label">Renk</label>
+            <select asp-for="ColorClass" class="form-select">
+                <option value="bg-icon-purple">Mor</option>
+                <option value="bg-icon-blue">Mavi</option>
+                <option value="bg-icon-mint">Nane Yeşili</option>
+                <option value="bg-icon-peach">Şeftali</option>
+            </select>
+            <span asp-validation-for="ColorClass" class="text-danger"></span>
+        </div>
+
+        <div class="form-check form-switch mb-3">
+            <input asp-for="IsActive" class="form-check-input" />
+            <label asp-for="IsActive" class="form-check-label">Aktif (sitede göster)</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Güncelle</button>
+        <a asp-area="Admin" asp-controller="SkillGroup" asp-action="SkillGroupList" class="btn btn-secondary">Vazgeç</a>
+    </form>
+</div>

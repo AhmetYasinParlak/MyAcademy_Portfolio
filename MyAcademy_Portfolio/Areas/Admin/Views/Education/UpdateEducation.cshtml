@@ -1,0 +1,46 @@
+﻿@model MyAcademy_Portfolio.Entities.Education
+@{
+    ViewData["Title"] = "Eğitim Güncelle";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="container">
+    <br />
+    <h4>Eğitim Güncelle</h4>
+
+    <form asp-area="Admin" asp-controller="Education" asp-action="UpdateEducation" method="post">
+        <input type="hidden" asp-for="EducationId" />
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">Okul / Kurum</label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="SubTitle" class="form-label">Bölüm / Program</label>
+            <input asp-for="SubTitle" class="form-control" />
+            <span asp-validation-for="SubTitle" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Duration" class="form-label">Dönem (Örn: 2020 – 2024)</label>
+            <input asp-for="Duration" class="form-control" />
+            <span asp-validation-for="Duration" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Açıklama</label>
+            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="form-check form-switch mb-3">
+            <input asp-for="IsActive" class="form-check-input" />
+            <label asp-for="IsActive" class="form-check-label">Aktif (sitede göster)</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Güncelle</button>
+        <a asp-area="Admin" asp-controller="Education" asp-action="EducationList" class="btn btn-secondary">Vazgeç</a>
+    </form>
+</div>

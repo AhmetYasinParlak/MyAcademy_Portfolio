@@ -1,0 +1,71 @@
+﻿@model MyAcademy_Portfolio.Entities.About
+@{
+    ViewData["Title"] = "Hakkımda";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="container">
+    <br />
+    <h4>Hakkımda Bilgileri</h4>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+
+    <form asp-area="Admin" asp-controller="About" asp-action="AboutList" method="post">
+        <input type="hidden" asp-for="AboutId" />
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="NameSurname" class="form-label">Ad Soyad</label>
+                <input asp-for="NameSurname" class="form-control" />
+                <span asp-validation-for="NameSurname" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="JobTitle" class="form-label">Unvan</label>
+                <input asp-for="JobTitle" class="form-control" />
+                <span asp-validation-for="JobTitle" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="Location" class="form-label">Konum</label>
+                <input asp-for="Location" class="form-control" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Expert" class="form-label">Uzmanlık Alanı</label>
+                <input asp-for="Expert" class="form-control" />
+                <span asp-validation-for="Expert" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="Email" class="form-label">E-posta</label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="OpenToWork" class="form-label">Çalışmaya Açık Mesajı</label>
+                <input asp-for="OpenToWork" class="form-control" />
+                <div class="form-text">Boş bırakırsan sitede bu kutu gösterilmez.</div>
+                <span asp-validation-for="OpenToWork" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Hakkımda Yazısı</label>
+            <textarea asp-for="Description" class="form-control" rows="8"></textarea>
+            <div class="form-text">Her paragrafı boş bir satırla ayır. Sitede ayrı paragraflar olarak görünür.</div>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+    </form>
+</div>

@@ -1,0 +1,34 @@
+﻿@model MyAcademy_Portfolio.Entities.Skill
+@{
+    ViewData["Title"] = "Yeni Yetenek";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="container">
+    <br />
+    <h4>Yeni Yetenek Ekle</h4>
+
+    <form asp-area="Admin" asp-controller="Skill" asp-action="CreateSkill" method="post">
+        <div class="mb-3">
+            <label asp-for="SkillGroupId" class="form-label">Grup</label>
+            <select asp-for="SkillGroupId" asp-items="(SelectList)ViewBag.Groups" class="form-select">
+                <option value="">Seçiniz</option>
+            </select>
+            <span asp-validation-for="SkillGroupId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Yetenek Adı</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-check form-switch mb-3">
+            <input asp-for="IsActive" class="form-check-input" />
+            <label asp-for="IsActive" class="form-check-label">Aktif (sitede göster)</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+        <a asp-area="Admin" asp-controller="Skill" asp-action="SkillList" class="btn btn-secondary">Vazgeç</a>
+    </form>
+</div>

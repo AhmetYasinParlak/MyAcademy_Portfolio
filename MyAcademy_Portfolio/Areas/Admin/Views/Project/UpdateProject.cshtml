@@ -1,0 +1,88 @@
+﻿@model MyAcademy_Portfolio.Entities.Project
+@{
+    ViewData["Title"] = "Proje Güncelle";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="card shadow-sm">
+    <form asp-area="Admin" asp-controller="Project" asp-action="UpdateProject" method="post">
+        <input type="hidden" asp-for="ProjectId" />
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">Projeyi Güncelle</h5>
+            <small class="text-secondary">Bilgileri düzenleyip kaydedin.</small>
+        </div>
+
+        <div class="card-body">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+            <div class="row g-3">
+                <div class="col-md-12">
+                    <label asp-for="Title" class="form-label fw-semibold">Proje Başlığı <span class="text-danger">*</span></label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-12">
+                    <label asp-for="CategoryId" class="form-label fw-semibold">Kategori <span class="text-danger">*</span></label>
+                    <select asp-for="CategoryId" asp-items="@((SelectList)ViewBag.Categories)" class="form-select">
+                        <option value="0">Kategori seçiniz...</option>
+                    </select>
+                    <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="GithubUrl" class="form-label fw-semibold">GitHub Bağlantısı <span class="text-danger">*</span></label>
+                    <input asp-for="GithubUrl" class="form-control" />
+                    <span asp-validation-for="GithubUrl" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="CoverImageUrl" class="form-label fw-semibold">Kapak Görseli Bağlantısı <span class="text-danger">*</span></label>
+                    <input asp-for="CoverImageUrl" class="form-control" />
+                    <span asp-validation-for="CoverImageUrl" class="text-danger small"></span>
+                    <img id="imagePreview" alt="Önizleme" class="rounded border mt-3 d-none"
+                         style="width:220px; height:124px; object-fit:cover;" />
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label fw-semibold">Açıklama <span class="text-danger">*</span></label>
+                    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12">
+                    <div class="form-check form-switch">
+                        <input asp-for="IsActive" class="form-check-input" type="checkbox" role="switch" />
+                        <label asp-for="IsActive" class="form-check-label">Aktif (kapalıysa ana sayfada görünmez)</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer bg-white d-flex justify-content-end gap-2 py-3">
+            <a asp-area="Admin" asp-controller="Project" asp-action="ProjectList" class="btn btn-light border">Vazgeç</a>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check2-circle me-1"></i> Değişiklikleri Kaydet
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        var urlInput = document.getElementById("CoverImageUrl");
+        var preview = document.getElementById("imagePreview");
+
+        function updatePreview() {
+            var url = urlInput.value.trim();
+            if (!url) { preview.classList.add("d-none"); return; }
+            preview.src = url;
+        }
+
+        preview.addEventListener("error", function () { preview.classList.add("d-none"); });
+        preview.addEventListener("load", function () { preview.classList.remove("d-none"); });
+        urlInput.addEventListener("input", updatePreview);
+        updatePreview();
+    </script>
+}

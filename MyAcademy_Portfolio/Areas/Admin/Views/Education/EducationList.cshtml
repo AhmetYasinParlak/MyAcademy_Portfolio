@@ -1,0 +1,76 @@
+﻿@model List<MyAcademy_Portfolio.Entities.Education>
+@{
+    ViewData["Title"] = "Eğitim";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="container">
+    <br />
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+
+    <a asp-area="Admin" asp-controller="Education" asp-action="CreateEducation" class="btn btn-primary mb-3">
+        <i class="bi bi-plus-lg"></i> Yeni Eğitim
+    </a>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-secondary text-center">Henüz eğitim eklenmemiş.</div>
+    }
+    else
+    {
+        <table class="table table-bordered">
+            <tr>
+                <th>#</th>
+                <th>Okul / Kurum</th>
+                <th>Bölüm / Program</th>
+                <th>Dönem</th>
+                <th>Durum</th>
+                <th>Sil</th>
+                <th>Güncelle</th>
+            </tr>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.EducationId</td>
+                    <td>@item.Title</td>
+                    <td>@item.SubTitle</td>
+                    <td>@item.Duration</td>
+                    <td>
+                        @if (item.IsActive)
+                        {
+                            <span class="badge text-bg-success">Aktif</span>
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-danger">Pasif</span>
+                        }
+                    </td>
+                    <td>
+                        <form asp-area="Admin" asp-controller="Education" asp-action="DeleteEducation" asp-route-id="@item.EducationId"
+                              method="post" onsubmit="return confirm('Bu eğitimi silmek istediğinize emin misiniz?');">
+                            <button type="submit" class="btn btn-danger">Sil</button>
+                        </form>
+                    </td>
+                    <td>
+                        <a asp-area="Admin" asp-controller="Education" asp-action="UpdateEducation" asp-route-id="@item.EducationId"
+                           class="btn btn-success">Güncelle</a>
+                    </td>
+                </tr>
+            }
+        </table>
+    }
+</div>

@@ -1,31 +1,179 @@
 ﻿@model List<MyAcademy_Portfolio.Entities.Message>
 @{
-    ViewData["Title"] = "ExperienceList";
+    ViewData["Title"] = "Mesajlar";
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+
+    string search = ViewBag.Search ?? "";
+    string filter = ViewBag.Filter ?? "all";
+    string sort = ViewBag.Sort ?? "newest";
 }
 
 <div class="container">
     <br />
-    <table class="table table-bordered">
-        <tr>
-            <th>#</th>
-            <th>Gönderici</th>
-            <th>Email</th>
-            <th>Konu</th>
-            <th>Tarih</th>
-            <th>Mesajı Aç</th>
-        </tr>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">Gelen Kutusu</h4>
+        <div>
+            <span class="badge text-bg-warning fs-6">Okunmamış: <span id="unreadCount">@ViewBag.UnreadCount</span></span>
+            <span class="badge text-bg-secondary fs-6">Toplam: @ViewBag.TotalCount</span>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+
+    <!-- Arama, filtre ve sıralama -->
+    <form method="get" asp-area="Admin" asp-controller="Message" asp-action="MessageList" class="row g-2 mb-3">
+        <div class="col-md-5">
+            <input type="text" name="search" value="@search" class="form-control" placeholder="Gönderen, e-posta, konu veya mesajda ara..." />
+        </div>
+        <div class="col-md-2">
+            <select name="filter" class="form-select">
+                <option value="all" selected="@(filter == "all")">Tümü</option>
+                <option value="unread" selected="@(filter == "unread")">Okunmamış</option>
+                <option value="read" selected="@(filter == "read")">Okunmuş</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select name="sort" class="form-select">
+                <option value="newest" selected="@(sort == "newest")">Önce en yeni</option>
+                <option value="oldest" selected="@(sort == "oldest")">Önce en eski</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Ara</button>
+        </div>
+    </form>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-secondary text-center">Mesaj bulunamadı.</div>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover align-middle">
+            <tr>
+                <th>#</th>
+                <th>Gönderen</th>
+                <th>E-posta</th>
+                <th>Konu</th>
+                <th>Tarih</th>
+                <th>Durum</th>
+                <th>Aç</th>
+                <th>Sil</th>
+            </tr>
+            @foreach (var item in Model)
+            {
+                <tr id="row-@item.MessageId" class="@(item.IsRead ? "" : "fw-bold")">
+                    <td>@item.MessageId</td>
+                    <td>@item.NameSurname</td>
+                    <td>@item.Email</td>
+                    <td>@item.Subject</td>
+                    <td>@item.SendDate.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>
+                        <span class="badge status-badge @(item.IsRead ? "text-bg-secondary" : "text-bg-warning")">
+                            @(item.IsRead ? "Okundu" : "Okunmadı")
+                        </span>
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#messageModal-@item.MessageId">
+                            <i class="bi bi-envelope-open"></i> Aç
+                        </button>
+                    </td>
+                    <td>
+                        <form asp-area="Admin" asp-controller="Message" asp-action="DeleteMessage" asp-route-id="@item.MessageId"
+                              method="post" class="delete-form">
+                            <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Sil</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </table>
+
+        @* Her mesajın detay penceresi (sadece okunur) *@
         @foreach (var item in Model)
         {
-            <tr>
-                <td>@item.MessageId</td>
-                <td>@item.NameSurname</td>
-                <td>@item.Email</td>
-                <td>@item.Subject</td>
-                <td>@item.SendDate.ToString("dd MMM yyyy")</td>
-                <td><a href="/Admin/Message/MessageDetail/@item.MessageId" class="btn btn-primary">Mesajı Aç</a></td>
-            </tr>
+            <div class="modal fade message-modal" id="messageModal-@item.MessageId" tabindex="-1"
+                 data-id="@item.MessageId" data-read="@(item.IsRead ? "true" : "false")" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">@item.Subject</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Gönderen:</strong><br />@item.NameSurname</div>
+                                <div class="col-md-5"><strong>E-posta:</strong><br /><a href="mailto:@item.Email">@item.Email</a></div>
+                                <div class="col-md-3"><strong>Tarih:</strong><br />@item.SendDate.ToString("dd.MM.yyyy HH:mm")</div>
+                            </div>
+                            <strong>Mesaj:</strong>
+                            <div class="border rounded p-3 bg-light mt-1" style="white-space: pre-wrap;">@item.MessageDetail</div>
+                        </div>
+                        <div class="modal-footer">
+                            <form asp-area="Admin" asp-controller="Message" asp-action="MarkAsUnread" asp-route-id="@item.MessageId" method="post">
+                                <button type="submit" class="btn btn-outline-secondary">Okunmadı yap</button>
+                            </form>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         }
-    </table>
+    }
+
+    @* Arka plan isteği (okundu işaretleme) için antiforgery token'ı *@
+    <form id="antiForgery">@Html.AntiForgeryToken()</form>
 </div>
 
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
+    <script>
+        // 1) Silmeden önce SweetAlert2 onayı
+        document.querySelectorAll('.delete-form').forEach(function (form) {
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                Swal.fire({
+                    title: 'Mesaj silinsin mi?',
+                    text: 'Bu işlem geri alınamaz.',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Evet, sil',
+                    cancelButtonText: 'Vazgeç',
+                    confirmButtonColor: '#dc3545'
+                }).then(function (result) {
+                    if (result.isConfirmed) { form.submit(); }
+                });
+            });
+        });
+
+        // 2) Mesaj penceresi açılınca okundu olarak işaretle
+        var token = document.querySelector('#antiForgery input[name="__RequestVerificationToken"]').value;
+        document.querySelectorAll('.message-modal').forEach(function (modal) {
+            modal.addEventListener('show.bs.modal', function () {
+                if (modal.dataset.read !== 'false') { return; }
+                fetch('/Admin/Message/MarkAsRead/' + modal.dataset.id, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: '__RequestVerificationToken=' + encodeURIComponent(token)
+                }).then(function (response) {
+                    if (!response.ok) { return; }
+                    modal.dataset.read = 'true';
+                    var row = document.getElementById('row-' + modal.dataset.id);
+                    row.classList.remove('fw-bold');
+                    var badge = row.querySelector('.status-badge');
+                    badge.textContent = 'Okundu';
+                    badge.classList.remove('text-bg-warning');
+                    badge.classList.add('text-bg-secondary');
+                    var counter = document.getElementById('unreadCount');
+                    counter.textContent = Math.max(0, parseInt(counter.textContent) - 1);
+                });
+            });
+        });
+    </script>
+}

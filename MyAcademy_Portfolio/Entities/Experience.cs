@@ -1,15 +1,29 @@
-﻿namespace MyAcademy_Portfolio.Entities
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace MyAcademy_Portfolio.Entities
 {
     public class Experience
     {
         public int ExperienceId { get; set; }
-        public string Title { get; set; }
-        public string CompanyName { get; set; }
-        public string Description { get; set; }
-        public string SideTitle { get; set; }
-        public string Duration { get; set; }
-        public string WorkType { get; set; }
-        public bool IsActive { get; set; }  
 
+        [Required(ErrorMessage = "Pozisyon zorunludur.")]
+        public string Title { get; set; }
+
+        [Required(ErrorMessage = "Şirket adı zorunludur.")]
+        public string CompanyName { get; set; }
+
+        [Required(ErrorMessage = "Açıklama zorunludur.")]
+        public string Description { get; set; }
+
+        [Required(ErrorMessage = "Alt başlık zorunludur.")]
+        public string SideTitle { get; set; }
+
+        [Required(ErrorMessage = "Süre / tarih aralığı zorunludur.")]
+        public string Duration { get; set; }
+
+        [Required(ErrorMessage = "Çalışma türü zorunludur.")]
+        public string WorkType { get; set; }
+
+        public bool IsActive { get; set; } = true;
     }
 }

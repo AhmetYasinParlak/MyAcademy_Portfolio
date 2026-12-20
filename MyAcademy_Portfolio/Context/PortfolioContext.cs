@@ -15,5 +15,11 @@ namespace MyAcademy_Portfolio.Context
         public DbSet<Message> Messages { get; set; }
         public DbSet<Contact> Contacts { get; set; }
         public DbSet<HeroSection> HeroSections { get; set; }
+        public DbSet<Category> Categories { get; set; }
+        public DbSet<Project> Projects { get; set; }
+        public DbSet<Skill> Skills { get; set; }
+        public DbSet<Setting> Settings { get; set; }
+        public DbSet<SocialMedia> SocialMedias { get; set; }
+        public DbSet<SkillGroup> SkillGroups { get; set; }
     }
 }

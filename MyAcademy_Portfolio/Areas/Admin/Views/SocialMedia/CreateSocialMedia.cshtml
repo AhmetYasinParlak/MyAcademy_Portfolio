@@ -1,0 +1,47 @@
+﻿@model MyAcademy_Portfolio.Entities.SocialMedia
+@{
+    ViewData["Title"] = "Yeni Sosyal Medya Hesabı";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="container">
+    <br />
+    <h4>Yeni Sosyal Medya Hesabı</h4>
+
+    <form asp-area="Admin" asp-controller="SocialMedia" asp-action="CreateSocialMedia" method="post">
+        <div class="mb-3">
+            <label asp-for="PlatformName" class="form-label">Platform Adı</label>
+            <input asp-for="PlatformName" class="form-control" placeholder="GitHub" />
+            <span asp-validation-for="PlatformName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Url" class="form-label">Adres</label>
+            <input asp-for="Url" class="form-control" placeholder="https://github.com/kullanici" />
+            <span asp-validation-for="Url" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="IconClass" class="form-label">İkon</label>
+            <select asp-for="IconClass" class="form-select">
+                <option value="bi-github">GitHub (bi-github)</option>
+                <option value="bi-linkedin">LinkedIn (bi-linkedin)</option>
+                <option value="bi-medium">Medium (bi-medium)</option>
+                <option value="bi-twitter">Twitter / X (bi-twitter)</option>
+                <option value="bi-instagram">Instagram (bi-instagram)</option>
+                <option value="bi-youtube">YouTube (bi-youtube)</option>
+                <option value="bi-facebook">Facebook (bi-facebook)</option>
+                <option value="bi-globe">Web sitesi (bi-globe)</option>
+            </select>
+            <span asp-validation-for="IconClass" class="text-danger"></span>
+        </div>
+
+        <div class="form-check form-switch mb-3">
+            <input asp-for="IsActive" class="form-check-input" />
+            <label asp-for="IsActive" class="form-check-label">Aktif (sitede göster)</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+        <a asp-area="Admin" asp-controller="SocialMedia" asp-action="SocialMediaList" class="btn btn-secondary">Vazgeç</a>
+    </form>
+</div>

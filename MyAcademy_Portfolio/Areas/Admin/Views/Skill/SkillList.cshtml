@@ -1,0 +1,67 @@
+﻿@model List<MyAcademy_Portfolio.Entities.Skill>
+@{
+    ViewData["Title"] = "Yetenekler";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="container">
+    <br />
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+
+    <a asp-area="Admin" asp-controller="Skill" asp-action="CreateSkill" class="btn btn-primary mb-3">
+        <i class="bi bi-plus-lg"></i> Yeni Yetenek
+    </a>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-secondary text-center">Henüz yetenek eklenmemiş.</div>
+    }
+    else
+    {
+        <table class="table table-bordered">
+            <tr>
+                <th>#</th>
+                <th>Grup</th>
+                <th>Yetenek</th>
+                
+                <th>Durum</th>
+                <th>Sil</th>
+                <th>Güncelle</th>
+            </tr>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.SkillId</td>
+                    <td>@item.SkillGroup?.Title</td>
+                    <td>@item.Name</td>
+                   
+                    <td>@(item.IsActive ? "Aktif" : "Pasif")</td>
+                    <td>
+                        <form asp-area="Admin" asp-controller="Skill" asp-action="DeleteSkill" asp-route-id="@item.SkillId"
+                              method="post" onsubmit="return confirm('Bu yeteneği silmek istediğinize emin misiniz?');">
+                            <button type="submit" class="btn btn-danger">Sil</button>
+                        </form>
+                    </td>
+                    <td>
+                        <a asp-area="Admin" asp-controller="Skill" asp-action="UpdateSkill" asp-route-id="@item.SkillId"
+                           class="btn btn-success">Güncelle</a>
+                    </td>
+                </tr>
+            }
+        </table>
+    }
+</div>
