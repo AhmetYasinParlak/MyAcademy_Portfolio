@@ -13,7 +13,10 @@ namespace MyAcademy_Portfolio.ViewComponents.DefaultViewComponents
         }
         public IViewComponentResult Invoke()
         {
-            var values = _context.Projects.Include(x=>x.Category).ToList();
+            var values = _context.Projects
+            .Where(x => x.IsActive)
+            .Include(x => x.Category)
+            .ToList();
             return View(values);
         }
     }
